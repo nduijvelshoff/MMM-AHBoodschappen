@@ -1,6 +1,8 @@
 /* MMM-AHBoodschappen: shows the open Albert Heijn order (with its delivery
  * day), or the shopping list when no order is open. Read-only. */
 Module.register("MMM-AHBoodschappen", {
+	requiresVersion: "2.30.0",
+
 	defaults: {
 		updateInterval: 15 * 60 * 1000,
 		maxItems: 12,
@@ -85,7 +87,7 @@ Module.register("MMM-AHBoodschappen", {
 	dayText(day) {
 		const p = (n) => String(n).padStart(2, "0");
 		const iso = (x) => `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`;
-		const now = new Date();
+		const now = new Date(Date.now());
 		if (day === iso(now)) return this.translate("TODAY");
 		if (day === iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1))) return this.translate("TOMORROW");
 		const [y, m, d] = day.split("-").map(Number);

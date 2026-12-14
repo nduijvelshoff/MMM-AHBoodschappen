@@ -11,6 +11,11 @@ module.exports = NodeHelper.create({
 		this.inflight = null;
 	},
 
+	stop() {
+		for (const { timer } of this.instances.values()) clearInterval(timer);
+		this.instances.clear();
+	},
+
 	socketNotificationReceived(notification, payload) {
 		if (notification !== "AH_START") return;
 		const { id, config } = payload;
@@ -25,7 +30,7 @@ module.exports = NodeHelper.create({
 		this.inflight ||= fetchGroceries(this.store).finally(() => (this.inflight = null));
 		try {
 			const data = await this.inflight;
-			this.sendSocketNotification("AH_DATA", { id, data: { ...data, updated: new Date().toISOString() } });
+			this.sendSocketNotification("AH_DATA", { id, data: { ...data, updated: new Date(Date.now()).toISOString() } });
 		} catch (e) {
 			Log.error(`${e.message}`);
 			this.sendSocketNotification("AH_ERROR", { id, error: e.message, signedOut: e.status === 401 });

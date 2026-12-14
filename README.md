@@ -22,40 +22,73 @@ are trademarks of Albert Heijn B.V.
 ## Requirements
 
 - MagicMirror² 2.30 or newer
-- Node.js 22 or newer (no npm packages needed)
-- An Albert Heijn account (Netherlands)
+- Node.js 22 or newer (MagicMirror² itself already needs it; no extra npm
+  packages are installed)
+- An Albert Heijn account (Netherlands) with which you shop online
+- A computer with Chrome or Edge for the one-time sign-in (it does not have to
+  be the mirror)
+
+### External API
+
+The module talks to `api.ah.nl`, the API behind the Albert Heijn app. It is not
+public and has no documentation. It needs **no API key** and costs nothing; you
+sign in with your own Albert Heijn account (see below). The module asks for
+your groceries once per `updateInterval` (15 minutes by default), and refreshes
+its sign-in by itself.
 
 ## Installation
 
-```bash
-cd ~/MagicMirror/modules
-git clone https://github.com/nduijvelshoff/MMM-AHBoodschappen.git
-```
+1. Go to the `modules` folder of MagicMirror² and download the module:
+
+   ```bash
+   cd ~/MagicMirror/modules
+   git clone https://github.com/nduijvelshoff/MMM-AHBoodschappen.git
+   ```
+
+   There is no `npm install` step: the module has no dependencies.
+
+2. Sign in at Albert Heijn once (next section).
+3. Add the module to `config/config.js` ([Configuration](#configuration)).
+4. Restart MagicMirror² (for example `pm2 restart MagicMirror` if you use pm2,
+   or stop it and run `npm run start` again).
 
 ### Sign in once
 
-Run the sign-in on the machine that runs MagicMirror, as the user that runs it:
+Run the sign-in on the machine that runs MagicMirror², as the user that runs
+it. Over SSH works fine:
 
 ```bash
 cd ~/MagicMirror/modules/MMM-AHBoodschappen
 node login.js
 ```
 
-1. Open the link it prints in a browser and sign in at Albert Heijn.
-2. After signing in, the browser tries to open an address that starts with
-   `appie://login-exit?code=`. Browsers cannot open it and show an error or do
-   nothing. Copy that address: in Chrome or Edge, open Developer tools
-   (Network tab) *before* you sign in, and copy the `appie://...` address from
-   the last request.
-3. Paste the address (or just the code) into `login.js`.
+It prints a link and waits. Then, on any computer with Chrome or Edge:
 
-The tokens are stored in `.ah-tokens.json` in the module folder (readable only
-by you). Albert Heijn issues a new refresh token on every refresh; the module
+1. Open a new tab and open the Developer tools: `F12` (Windows, Linux) or
+   `Cmd`+`Option`+`I` (Mac). Choose the **Network** tab and tick **Preserve
+   log**.
+2. In the same tab, open the link that `login.js` printed and sign in with your
+   Albert Heijn account.
+3. After signing in the page seems to do nothing, or shows an error. That is
+   expected: Albert Heijn sends the browser to an address for the AH app, which
+   starts with `appie://login-exit?code=`.
+4. In the Network list, find the last entry whose name starts with
+   `login-exit?code=` (it is shown as failed). Right-click it and choose
+   **Copy** > **Copy URL**.
+5. Paste it at the `Address or code:` prompt of `login.js` and press Enter.
+   Do this within a few minutes: the code is only valid for a short time.
+
+`login.js` then says `Signed in.` and how many products it found.
+
+The sign-in is stored in `.ah-tokens.json` in the module folder (readable only
+by you). Albert Heijn issues a new sign-in token on every refresh; the module
 saves it each time. Keep that file private, and do not copy it to a second
 machine: only one place can use a sign-in. If the mirror shows "Not signed in",
 run `node login.js` again.
 
 ## Configuration
+
+Add this to the `modules` array in `config/config.js`:
 
 ```js
 {
@@ -76,6 +109,23 @@ run `node login.js` again.
 | `showDelivery` | `true` | Show the delivery day of an open order. |
 
 Texts are in Dutch and English and follow MagicMirror's `language` setting.
+
+## Updating
+
+```bash
+cd ~/MagicMirror/modules/MMM-AHBoodschappen
+git pull
+```
+
+Then restart MagicMirror². Your sign-in (`.ah-tokens.json`) stays in place.
+
+## Troubleshooting
+
+| On the mirror | What to do |
+| --- | --- |
+| Not signed in at Albert Heijn | Run `node login.js` again (see [Sign in once](#sign-in-once)). |
+| Albert Heijn unreachable | The mirror has no internet, or Albert Heijn's API is down or changed. Look in the MagicMirror² log for lines with `MMM-AHBoodschappen`. If it keeps failing, open an issue. |
+| Not updated since … | The last update failed; the module shows the last list it got and tries again at the next update. |
 
 ## What it shows
 

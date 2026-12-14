@@ -1,6 +1,6 @@
 {
   "name": "mmm-ahboodschappen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MagicMirror\u00b2 module that shows your Albert Heijn order or shopping list",
   "main": "MMM-AHBoodschappen.js",
   "scripts": {

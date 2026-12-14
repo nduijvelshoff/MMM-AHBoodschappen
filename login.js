@@ -7,11 +7,12 @@ const readline = require("node:readline/promises");
 const { LOGIN_URL, TokenStore, exchangeCode, fetchGroceries, defaultTokenFile } = require("./ah.js");
 
 (async () => {
-	console.log("1. Open this link in a browser and sign in at Albert Heijn:\n");
+	console.log("1. In Chrome or Edge, open a new tab, open Developer tools (F12, or Cmd+Option+I");
+	console.log("   on a Mac), choose the Network tab and tick 'Preserve log'.");
+	console.log("2. In that tab, open this link and sign in at Albert Heijn:\n");
 	console.log("   " + LOGIN_URL + "\n");
-	console.log("2. After signing in the browser tries to open an address starting with");
-	console.log("   appie://login-exit?code=... and shows an error. Copy that address");
-	console.log("   (in Chrome: Developer tools > Network, or the error page) and paste it here.\n");
+	console.log("3. In the Network list, right-click the last entry starting with");
+	console.log("   'login-exit?code=' and choose Copy > Copy URL. Paste it here within a few minutes.\n");
 	const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 	const answer = (await rl.question("Address or code: ")).trim();
 	rl.close();
