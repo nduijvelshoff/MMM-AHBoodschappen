@@ -1,0 +1,25 @@
+{
+  "name": "mmm-ahboodschappen",
+  "version": "1.0.0",
+  "description": "MagicMirror\u00b2 module that shows your Albert Heijn order or shopping list",
+  "main": "MMM-AHBoodschappen.js",
+  "scripts": {
+    "login": "node login.js"
+  },
+  "keywords": [
+    "MagicMirror",
+    "MagicMirror\u00b2",
+    "Albert Heijn",
+    "boodschappen",
+    "groceries"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "author": "Nick Duijvelshoff",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nduijvelshoff/MMM-AHBoodschappen.git"
+  }
+}

@@ -1,0 +1,47 @@
+.ahb table {
+  border-spacing: 0;
+}
+
+.ahb td {
+  padding: 1px 0;
+  vertical-align: top;
+}
+
+.ahb-icon,
+.ahb-qty {
+  padding-right: 8px !important;
+  text-align: right;
+  color: var(--color-text-dimmed, #666);
+}
+
+.ahb-icon i {
+  font-size: 0.7em;
+}
+
+.ahb-title {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ahb-due {
+  padding-left: 12px !important;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ahb-overdue .ahb-due,
+.ahb-overdue .ahb-icon {
+  color: #e8a87c;
+}
+
+.ahb-delivery {
+  margin-bottom: 4px;
+  color: var(--color-text, #aaa);
+}
+
+.ahb-more,
+.ahb-stale {
+  margin-top: 4px;
+}

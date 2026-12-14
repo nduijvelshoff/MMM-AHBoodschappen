@@ -1,0 +1,11 @@
+{
+  "DELIVERY": "Bezorging",
+  "EMPTY_ORDER": "Bestelling is leeg",
+  "EMPTY_LIST": "Lijstje is leeg",
+  "UNREACHABLE": "Albert Heijn niet bereikbaar",
+  "SIGNED_OUT": "Niet ingelogd bij Albert Heijn (draai login.js)",
+  "MORE": "en nog {count}",
+  "STALE": "niet bijgewerkt sinds {time}",
+  "TODAY": "vandaag",
+  "TOMORROW": "morgen"
+}

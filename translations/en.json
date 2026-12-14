@@ -1,0 +1,11 @@
+{
+  "DELIVERY": "Delivery",
+  "EMPTY_ORDER": "Order is empty",
+  "EMPTY_LIST": "List is empty",
+  "UNREACHABLE": "Albert Heijn unreachable",
+  "SIGNED_OUT": "Not signed in at Albert Heijn (run login.js)",
+  "MORE": "and {count} more",
+  "STALE": "not updated since {time}",
+  "TODAY": "today",
+  "TOMORROW": "tomorrow"
+}
